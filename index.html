@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Open Safwa</title>
+</head>
+<body>
+  <button onclick="openSafwa()">Open Safwa</button>
+
+  <script>
+    const deepLink = "safwa://";
+    const fallback = "https://apps.apple.com/app/id1225362709";
+
+    function openSafwa() {
+      const timer = setTimeout(() => {
+        window.location.href = fallback;
+      }, 1500);
+
+      window.location.href = deepLink;
+
+      window.addEventListener("blur", () => clearTimeout(timer), { once: true });
+    }
+  </script>
+</body>
+</html>
